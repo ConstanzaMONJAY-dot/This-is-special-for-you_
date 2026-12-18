@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I Love You ❤️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lato:wght@300;400&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+  background: linear-gradient(135deg, #1a0010 0%, #3d0020 40%, #6b0030 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  font-family: 'Lato', sans-serif;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  position: relative;
+  padding: 40px 0;
+    }
+
+    /* Floating hearts background */
+    .hearts-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .heart-float {
+      position: absolute;
+      bottom: -50px;
+      font-size: 1.2rem;
+      animation: floatUp linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Card */
+    .card {
+      margin: auto 0;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 100, 130, 0.3);
+      border-radius: 24px;
+      padding: 50px 40px;
+      max-width: 520px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 0 60px rgba(255, 60, 100, 0.25), 0 0 120px rgba(255, 0, 60, 0.1);
+    }
+
+    /* Big heart SVG */
+    .big-heart {
+      width: 120px;
+      height: 110px;
+      margin: 0 auto 24px;
+      animation: heartbeat 1.4s ease-in-out infinite;
+      filter: drop-shadow(0 0 18px rgba(255, 60, 100, 0.8));
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14%       { transform: scale(1.18); }
+      28%       { transform: scale(1); }
+      42%       { transform: scale(1.12); }
+      70%       { transform: scale(1); }
+    }
+
+    .big-heart svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* I Love You text */
+    .title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3.2rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ff6b9d, #ff2d6f, #ff9ec4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 28px;
+      text-shadow: none;
+      letter-spacing: 1px;
+    }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 28px;
+      color: rgba(255, 180, 200, 0.5);
+      font-size: 0.9rem;
+      letter-spacing: 3px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 100, 140, 0.5));
+    }
+
+    .divider::after {
+      background: linear-gradient(90deg, rgba(255, 100, 140, 0.5), transparent);
+    }
+
+    /* Message */
+    .message {
+      color: rgba(255, 220, 230, 0.9);
+      font-size: 1.05rem;
+      line-height: 1.85;
+      font-weight: 300;
+      margin-bottom: 32px;
+    }
+
+    .message strong {
+      color: #ff8fb0;
+      font-weight: 400;
+    }
+
+    /* Signature */
+    .signature {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem;
+      color: #ff6b9d;
+      margin-top: 8px;
+      animation: glow 2.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 6px rgba(255, 107, 157, 0.4); }
+      to   { text-shadow: 0 0 20px rgba(255, 107, 157, 0.9), 0 0 40px rgba(255, 45, 111, 0.5); }
+    }
+
+    /* Small hearts row */
+    .hearts-row {
+      font-size: 1.4rem;
+      margin-top: 24px;
+      animation: pulse 2s ease-in-out infinite;
+      letter-spacing: 6px;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.7; transform: scale(1); }
+      50%       { opacity: 1;   transform: scale(1.08); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating hearts background -->
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <!-- Card -->
+  <div class="card">
+
+    <!-- Big beating heart -->
+    <div class="big-heart">
+      <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%"   stop-color="#ff6b9d"/>
+            <stop offset="100%" stop-color="#ff2d6f"/>
+          </linearGradient>
+        </defs>
+        <path d="M50 85 C50 85 5 55 5 28 C5 13 17 3 30 3 C39 3 47 8 50 15 C53 8 61 3 70 3 C83 3 95 13 95 28 C95 55 50 85 50 85Z"
+              fill="url(#hg)" />
+        <path d="M28 20 C24 20 20 24 20 30"
+              stroke="rgba(255,255,255,0.35)" stroke-width="4" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+
+    <div class="title">Happy Mother's Day</div>
+
+    <div class="divider">✦ ✦ ✦</div>
+
+    <p class="message">
+     You may not be my biological mother, but somehow, you have shown me a kind of motherly love that words could never fully describe.<br/>
+      Thank you for always being someone I can talk to, trust, and be myself around.<br/>
+      I admire how you treat everyone with so much love and understanding, and I hope someday I can become a woman, and perhaps a mother, as strong, independent, patient, 
+      and loving as you are.<br/><br/>
+
+     You may not have given birth to me, but you have touched my life in ways that only a motherly figure could.<strong> 
+     I hope I can grow into someone who is not only financially independent 
+     but also has a heart as beautiful as yours.—<br/>
+      "Thank you for becoming a home where I can feel heard, understood, and appreciated".<br/><br/>
+
+      I hope life gives you back all the kindness and love you have given to everyone around you. You deserve every beautiful thing this world has to offer.<br/> <strong>Happy Mother's Day to a woman I deeply admire, appreciate, and hope to become like someday. 
+         With all my love and gratitude 🤍...</strong>
+    </p>
+
+    <div class="divider">✦ ✦ ✦</div>
+
+    <div class="signature">— Selalu untukmu, dengan sepenuh hati 💕</div>
+
+    <div class="hearts-row">❤️ 🩷 ❤️ 🩷 ❤️</div>
+
+  </div>
+
+  <script>
+    // Generate floating hearts
+    const bg = document.getElementById('heartsBg');
+    const emojis = ['❤️', '🩷', '💕', '💗', '💖', '💝', '💓'];
+
+    function spawnHeart() {
+      const el = document.createElement('span');
+      el.classList.add('heart-float');
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      const duration = 6 + Math.random() * 8;
+      el.style.animationDuration = duration + 's';
+      el.style.animationDelay = '0s';
+      el.style.fontSize = (0.8 + Math.random() * 1.4) + 'rem';
+      bg.appendChild(el);
+
+      setTimeout(() => el.remove(), duration * 1000);
+    }
+
+    // Spawn hearts continuously
+    setInterval(spawnHeart, 400);
+    // Spawn a burst at start
+    for (let i = 0; i < 12; i++) {
+      setTimeout(spawnHeart, i * 200);
+    }
+  </script>
+
+</body>
+</html>
